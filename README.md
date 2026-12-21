@@ -1,6 +1,6 @@
 # Area Place Finder
 
-A production-ready Next.js app that finds restaurants and medical centers near a chosen location with a polished map + list experience.
+Search for restaurants and medical centers around an address, compare distances and open the location in OpenStreetMap. This Next.js project uses Leaflet, Nominatim and Overpass. Coverage depends on OpenStreetMap contributors. A missing result does not establish that a service is unavailable.
 
 ## File Tree
 ```
@@ -45,7 +45,7 @@ A production-ready Next.js app that finds restaurants and medical centers near a
 ## Setup
 1. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 2. Copy `.env.example` to `.env.local` and update with your contact info:
    ```bash
@@ -60,7 +60,9 @@ A production-ready Next.js app that finds restaurants and medical centers near a
 
 Optional checks:
 ```bash
+npx tsc --noEmit
 npm run lint
+npm run build
 ```
 
 ## OpenStreetMap & Overpass
