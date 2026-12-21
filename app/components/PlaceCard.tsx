@@ -24,7 +24,7 @@ export default function PlaceCard({
   const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
-    if (expanded && !detailsState?.data && !detailsState?.loading) {
+    if (expanded && !detailsState?.data && !detailsState?.loading && !detailsState?.error) {
       onFetchDetails();
     }
   }, [expanded, detailsState, onFetchDetails]);
@@ -35,6 +35,10 @@ export default function PlaceCard({
         selected ? "border-brand-600 bg-brand-50" : "border-slate-200 bg-white"
       }`}
     >
+      <a className="float-right text-xs text-brand-600 underline" target="_blank" rel="noreferrer"
+        href={`https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lng}#map=17/${place.lat}/${place.lng}`}>
+        Open map
+      </a>
       <button
         className="w-full text-left"
         onClick={onSelect}
@@ -74,11 +78,14 @@ export default function PlaceCard({
           {detailsState?.loading ? (
             <p>Loading details…</p>
           ) : detailsState?.error ? (
-            <p className="text-rose-600">{detailsState.error}</p>
+            <div role="alert">
+              <p className="text-rose-600">{detailsState.error}</p>
+              <button type="button" className="mt-2 font-semibold underline" onClick={onFetchDetails}>Retry details</button>
+            </div>
           ) : detailsState?.data ? (
             <div className="space-y-2">
               {detailsState.data.phone ? <p>📞 {detailsState.data.phone}</p> : null}
-              {detailsState.data.website ? (
+              {detailsState.data.website && /^https?:\/\//i.test(detailsState.data.website) ? (
                 <a
                   href={detailsState.data.website}
                   target="_blank"
